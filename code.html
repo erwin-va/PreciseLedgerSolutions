@@ -1,0 +1,946 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precise Ledger Solutions — Executive Financial &amp; Operational Stewardship</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso-charcoal': '#1C1917',
+        'elevated-espresso': '#26221F',
+        'crisp-ivory': '#F8F7F4',
+        'champagne-gold': '#D4AF7A',
+        'rich-bronze': '#8C6D46',
+        'success': '#4A7C59',
+        'on-success': '#F8F7F4',
+        'error': '#9E3B33',
+        'on-error': '#F8F7F4',
+        'light-primary': '#8C6D46',
+        'light-on-primary': '#F9F8F5',
+        'light-secondary': '#D4AF7A',
+        'light-on-secondary': '#1C1917',
+        'light-surface': '#F8F7F4',
+        'light-surface-container-low': '#F2EFE9',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface': '#1C1917',
+        'light-on-surface-variant': '#57504B',
+        'light-outline': '#8C6D46',
+        'light-outline-variant': '#E2DDD5',
+        'dark-primary': '#D4AF7A',
+        'dark-on-primary': '#1C1917',
+        'dark-secondary': '#8C6D46',
+        'dark-on-secondary': '#F9F8F5',
+        'dark-surface': '#1C1917',
+        'dark-surface-container-low': '#211D1B',
+        'dark-surface-container': '#26221F',
+        'dark-on-surface': '#F8F7F4',
+        'dark-on-surface-variant': '#D6D0C8',
+        'dark-outline': '#D4AF7A',
+        'dark-outline-variant': '#3E3733',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Lora"', 'sans-serif'],
+        'body': ['"Lora"', 'sans-serif'],
+        'label': ['"Lora"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 420ms cubic-bezier(0.2, 0, 0, 1), transform 420ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold selection:text-espresso-charcoal" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Glassmorphic Header -->
+  <header class="sticky top-0 z-50 w-full border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md">
+    <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <!-- Left: Custom Hexagonal P + Double Checkmark SVG & Wordmark -->
+      <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded">
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#D4AF7A" stroke-width="1.5"></circle>
+          <!-- Upper Hexagonal P in Crisp Ivory (dark) / Espresso (light) -->
+          <path d="M22 40V22L32 16L42 22V28L32 34L22 28" class="stroke-espresso-charcoal dark:stroke-crisp-ivory" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <!-- Nested Double-Layered Checkmarks in Champagne Gold -->
+          <path d="M24 37L32 42L43 32" stroke="#D4AF7A" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <path d="M24 43L32 48L43 38" stroke="#8C6D46" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"></path>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline tracking-widest text-label-lg text-light-on-surface dark:text-dark-on-surface">PRECISE LEDGER</span>
+          <span class="font-headline tracking-widest text-label-sm text-light-primary dark:text-dark-primary mt-0.5">SOLUTIONS</span>
+        </div>
+      </a>
+
+      <!-- Center: Desktop Smooth-Scroll Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">About</a>
+        <a href="#services" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Services</a>
+        <a href="#experience" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Experience</a>
+        <a href="#toolchain" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Toolchain</a>
+        <a href="#quiz" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Client Fit Quiz</a>
+        <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <!-- Right: 3-State Theme Toggle & Mobile Menu Trigger -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Theme: Dark (click to switch)" title="Cycle theme: Light / Dark / System" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-primary transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <!-- Moon (Dark) -->
+          <svg id="icon-theme-dark" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun (Light) -->
+          <svg id="icon-theme-light" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Monitor (System) -->
+          <svg id="icon-theme-system" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <div id="mobile-drawer" class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-page-margin py-gutter-lg" hidden>
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">About</a>
+        <a href="#services" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Services</a>
+        <a href="#experience" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Experience</a>
+        <a href="#toolchain" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Toolchain</a>
+        <a href="#quiz" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Client Fit Quiz</a>
+        <a href="#contact" class="mobile-nav-link min-h-[44px] flex items-center font-label text-label-lg text-light-primary dark:text-dark-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <span class="h-px w-8 bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Executive Steward &amp; Operations Partner</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-balance text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">
+            Behind on Your Books &amp; Admin?
+          </h1>
+
+          <p class="font-title italic text-title-lg text-light-primary dark:text-dark-primary" data-design-text-token="title-lg">
+            Let’s get your finances and operations in order.
+          </p>
+
+          <!-- Tagline Flanked by 1px Gold Hairlines -->
+          <div class="flex items-center gap-gutter-md py-gutter-sm border-y border-light-outline/40 dark:border-dark-outline/40">
+            <p class="font-body italic text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              “Helping businesses secure, save, and drive more income.”
+            </p>
+          </div>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <span class="text-label-lg" data-design-text-token="label-lg">Book a Free Discovery Call</span>
+            </a>
+
+            <a href="#quiz" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-primary font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <span class="text-label-lg" data-design-text-token="label-lg">Take the 30-Second Fit Quiz</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-lg overflow-hidden border border-light-outline/60 dark:border-dark-outline/60 bg-dark-surface-container">
+            <img src="images/image_1.png" alt="Executive walnut desk with gold-trimmed fountain pen, calculator, and clipped financial statements" class="w-full h-80 lg:h-[420px] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-charcoal via-espresso-charcoal/35 to-transparent" aria-hidden="true"></div>
+
+            <!-- Floating Summary Badges -->
+            <div class="relative z-10 -mt-28 p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="rounded bg-espresso-charcoal/95 border border-champagne-gold/60 p-gutter-md">
+                  <p class="font-headline text-title-md text-champagne-gold" data-design-text-token="title-md">10+ Years</p>
+                  <p class="font-body text-label-sm text-crisp-ivory" data-design-text-token="label-sm">Accounting &amp; Audit</p>
+                </div>
+                <div class="rounded bg-espresso-charcoal/95 border border-champagne-gold/60 p-gutter-md">
+                  <p class="font-headline text-title-md text-champagne-gold" data-design-text-token="title-md">E-Commerce &amp; SMB</p>
+                  <p class="font-body text-label-sm text-crisp-ivory" data-design-text-token="label-sm">Operations Partner</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layered Gold-to-Bronze Wave Motif -->
+            <svg class="relative z-10 w-full h-8 block -mt-1" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 24C140 44 280 4 440 28C510 38 560 32 600 22V48H0V24Z" fill="#8C6D46" fill-opacity="0.7"></path>
+              <path d="M0 32C160 12 310 46 470 24C530 16 570 22 600 28V48H0V32Z" fill="#D4AF7A"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal-section py-16 lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Executive Financial &amp; Operational Stewardship</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-balance text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            One Trusted Partner for Your Numbers &amp; Daily Operations
+          </h2>
+          <p class="font-body italic text-body-lg text-light-primary dark:text-dark-primary text-pretty" data-design-text-token="body-lg">
+            Accountant, Internal Auditor, Bookkeeper, and Executive Virtual Assistant—poised, clear, and judgment-free.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Whether you are catching up on overdue books, reconciling multi-channel payouts, or clearing an overflowing inbox, your business deserves C-suite confidentiality and calm, hands-on order.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Confidential</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Grounded in internal audit rigor so every statement and record is secure.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Judgment-Free</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Messy spreadsheets and backlogs are met with calm solutions, never lectures.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Collaborative</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">A seamless extension of your leadership team across finance and admin.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-xs">Supporting:</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Small Businesses</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Startups</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Family-Owned Enterprises</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Landscaping &amp; Field Ops</span>
+            <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Online Sellers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Hero Services Section -->
+    <section id="services" class="reveal-section py-16 lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Three Integrated Pillars</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            Built to Secure, Save, and Drive More Income
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Each service pillar solves a distinct financial or operational bottleneck so you can lead with clarity.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Service 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-light-outline dark:hover:border-dark-outline">
+            <div class="w-11 h-11 rounded-full border border-light-outline/60 dark:border-dark-outline/60 flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                <path d="M9 10h6M9 14h4"></path>
+              </svg>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Secure — Financial Accuracy</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Bookkeeping &amp; Accounting</h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Catch-Up &amp; Cleanup Bookkeeping, Bank Reconciliation, and Account Organization that eliminate uncategorized backlogs and scattered payouts.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <li>• Catch-Up &amp; Cleanup Bookkeeping</li>
+              <li>• Bank &amp; Credit Reconciliation</li>
+              <li>• Field Receipts &amp; Payout Matching</li>
+            </ul>
+          </article>
+
+          <!-- Service 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-light-outline dark:hover:border-dark-outline">
+            <div class="w-11 h-11 rounded-full border border-light-outline/60 dark:border-dark-outline/60 flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Drive More Income — Clarity</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Financial Reporting</h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Clear, structured, executive-ready financial reports replacing confusing spreadsheets so you spot cash-flow opportunities with confidence.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <li>• Executive P&amp;L &amp; Balance Summaries</li>
+              <li>• Cash-Flow &amp; Margin Visibility</li>
+              <li>• Budgeting &amp; Staffing Insights</li>
+            </ul>
+          </article>
+
+          <!-- Service 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-light-outline dark:hover:border-dark-outline">
+            <div class="w-11 h-11 rounded-full border border-light-outline/60 dark:border-dark-outline/60 flex items-center justify-center text-light-primary dark:text-dark-primary">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Save — Reclaim Daily Hours</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Executive Virtual Assistance</h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Back-office organization, inbox and calendar management, documentation, and daily workflow support that prevent costly admin errors.
+            </p>
+            <ul class="mt-auto pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <li>• Inbox &amp; Calendar Stewardship</li>
+              <li>• SOPs &amp; Vendor Documentation</li>
+              <li>• Daily Back-Office Coordination</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Workflow Timeline -->
+    <section id="experience" class="reveal-section py-16 lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Experience &amp; Workflow</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            From Audit Rigor to Calm Daily Execution
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            A decade of multi-industry accounting and operations experience, structured into a clear onboarding path.
+          </p>
+        </div>
+
+        <div class="relative pl-gutter-xl border-l border-light-outline dark:border-dark-outline flex flex-col gap-gutter-xl">
+          <!-- Milestone 1 -->
+          <div class="relative">
+            <span class="absolute -left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-light-primary dark:bg-dark-primary ring-4 ring-light-surface dark:ring-dark-surface" aria-hidden="true"></span>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Foundation — Precision &amp; Controls</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">10+ Years Multi-Industry Accounting &amp; Internal Audit</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Deep expertise in ledger integrity, internal controls, and multi-entity reconciliation across diverse business models.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="relative">
+            <span class="absolute -left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-light-primary dark:bg-dark-primary ring-4 ring-light-surface dark:ring-dark-surface" aria-hidden="true"></span>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Operations — Field &amp; Online Workflows</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">E-Commerce &amp; Multi-Channel Operations Management</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Streamlined payout reconciliation, vendor coordination, and back-office documentation for online sellers and service crews.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="relative">
+            <span class="absolute -left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-light-primary dark:bg-dark-primary ring-4 ring-light-surface dark:ring-dark-surface" aria-hidden="true"></span>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Onboarding Stage 1 — Judgment-Free Cleanup</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Catch-Up &amp; Reconciliation Diagnostics</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">We review your current books, clear uncategorized backlogs, reconcile accounts, and organize your administrative workspace.</p>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="relative">
+            <span class="absolute -left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-light-primary dark:bg-dark-primary ring-4 ring-light-surface dark:ring-dark-surface" aria-hidden="true"></span>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Onboarding Stage 2 — Sustained Stewardship</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Ongoing Executive VA &amp; Monthly Financial Reporting</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Receive executive-ready monthly reports alongside steady inbox, calendar, and back-office support so nothing slips.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Toolchain Grid -->
+    <section id="toolchain" class="reveal-section py-16 lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="max-w-xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Operational Stack</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+              Tools We Steward With Precision
+            </h2>
+          </div>
+
+          <!-- Filterable Client-Side Pill Tabs -->
+          <div role="tablist" aria-label="Toolchain categories" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" role="tab" aria-selected="true" data-filter="All" class="toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">All</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Accounting &amp; Finance" class="toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-outline dark:hover:border-dark-outline">Accounting &amp; Finance</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Executive Admin &amp; Docs" class="toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-outline dark:hover:border-dark-outline">Executive Admin &amp; Docs</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="E-Commerce &amp; Ops" class="toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-outline dark:hover:border-dark-outline">E-Commerce &amp; Ops</button>
+          </div>
+        </div>
+
+        <div id="toolchain-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Populated dynamically by inline script from centralized content -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Client-Fit Quiz -->
+    <section id="quiz" class="reveal-section py-16 lg:py-section border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl">
+        <div class="max-w-3xl mx-auto bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline rounded-lg p-gutter-xl lg:p-10 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">30-Second Self-Assessment</span>
+              <span id="quiz-step-label" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Step 1 of 3</span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+              Client-Fit Diagnostic Quiz
+            </h2>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-light-primary dark:bg-dark-primary transition-all duration-surface-enter ease-surface-enter" style="width: 33.33%;"></div>
+          </div>
+
+          <!-- Quiz Step Container -->
+          <div id="quiz-step-container" class="flex flex-col gap-gutter-md">
+            <!-- Rendered by inline script -->
+          </div>
+
+          <!-- Quiz Result Container -->
+          <div id="quiz-result-container" class="flex flex-col gap-gutter-lg" hidden>
+            <!-- Rendered by inline script -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Contact Panel -->
+    <section id="contact" class="reveal-section py-16 lg:py-section bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: Direct Contact Placeholders & Free Discovery Call -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Free Discovery Call</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+              Let’s Get Your Finances and Operations in Order
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Schedule a complimentary 20-minute discovery call via Direct Message, Email, or Website—zero pressure, zero judgment.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-copy="[YOUR_EMAIL@DOMAIN.COM]" class="copy-btn w-full min-h-[44px] flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-outline dark:hover:border-dark-outline text-left transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Email</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">[YOUR_EMAIL@DOMAIN.COM]</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy</span>
+            </button>
+
+            <button type="button" data-copy="@[YOUR_HANDLE]" class="copy-btn w-full min-h-[44px] flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-outline dark:hover:border-dark-outline text-left transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Direct Message</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">@[YOUR_HANDLE]</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy</span>
+            </button>
+
+            <button type="button" data-copy="[yourwebsite.com]" class="copy-btn w-full min-h-[44px] flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-outline dark:hover:border-dark-outline text-left transition-colors duration-state-change">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Website</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">[yourwebsite.com]</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Client-Side Demo Form -->
+        <div class="lg:col-span-7 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xl">
+          <form id="contact-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Full Name</span>
+                <input id="contact-name" type="text" required placeholder="Your name" class="w-full min-h-[44px] rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:ring-1 focus:ring-light-outline dark:focus:ring-dark-outline">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Business Niche</span>
+                <select id="contact-niche" class="w-full min-h-[44px] rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:ring-1 focus:ring-light-outline dark:focus:ring-dark-outline">
+                  <option value="Small Business">Small Business</option>
+                  <option value="Startup">Startup</option>
+                  <option value="Family-Owned Enterprise">Family-Owned Enterprise</option>
+                  <option value="Landscaping &amp; Field Ops">Landscaping &amp; Field Ops</option>
+                  <option value="Online Seller / E-Commerce">Online Seller / E-Commerce</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Service Interest</span>
+              <input id="contact-subject" type="text" required placeholder="Bookkeeping, Financial Reporting, or Executive VA" class="w-full min-h-[44px] rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:ring-1 focus:ring-light-outline dark:focus:ring-dark-outline">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Message</span>
+              <textarea id="contact-message" rows="4" required placeholder="Tell me briefly where your books or daily admin feel behind..." class="w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-outline dark:focus:border-dark-outline focus:ring-1 focus:ring-light-outline dark:focus:ring-dark-outline"></textarea>
+            </label>
+
+            <p id="contact-error" class="font-body text-body-md text-error" role="alert" hidden>Please complete your name, service interest, and message before previewing.</p>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">
+              <span class="text-label-lg" data-design-text-token="label-lg">Preview Inquiry</span>
+            </button>
+          </form>
+
+          <!-- Demo Confirmation State -->
+          <div id="contact-confirmation" class="flex flex-col gap-gutter-md" hidden>
+            <div class="p-gutter-lg rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">Demo Confirmation</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Demo Preview: Your inquiry has been formatted locally—no data was sent or stored.</h3>
+              <p id="confirmation-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+            </div>
+            <button id="reset-contact-btn" type="button" class="self-start min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-primary font-label text-label-lg">
+              Format Another Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface pt-12 pb-24">
+    <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#D4AF7A" stroke-width="1.5"></circle>
+          <path d="M22 40V22L32 16L42 22V28L32 34L22 28" class="stroke-espresso-charcoal dark:stroke-crisp-ivory" stroke-width="3.2" stroke-linecap="square"></path>
+          <path d="M24 37L32 42L43 32" stroke="#D4AF7A" stroke-width="3" stroke-linecap="square"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline font-bold text-label-lg text-light-on-surface dark:text-dark-on-surface">PRECISE LEDGER SOLUTIONS</span>
+          <span class="font-body italic text-label-sm text-light-primary dark:text-dark-primary">Helping businesses secure, save, and drive more income.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="#about" class="hover:text-light-primary dark:hover:text-dark-primary">About</a>
+        <a href="#services" class="hover:text-light-primary dark:hover:text-dark-primary">Services</a>
+        <a href="#experience" class="hover:text-light-primary dark:hover:text-dark-primary">Experience</a>
+        <a href="#toolchain" class="hover:text-light-primary dark:hover:text-dark-primary">Toolchain</a>
+        <a href="#quiz" class="hover:text-light-primary dark:hover:text-dark-primary">Client Fit Quiz</a>
+        <a href="#contact" class="hover:text-light-primary dark:hover:text-dark-primary">Contact</a>
+      </div>
+
+      <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        © 2026 Precise Ledger Solutions. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Clipboard Toast -->
+  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-sm rounded bg-espresso-charcoal dark:bg-crisp-ivory text-crisp-ivory dark:text-espresso-charcoal border border-champagne-gold font-label text-label-lg shadow-lg" hidden>
+    Copied to clipboard
+  </div>
+
+  <script>
+    (function () {
+      // 1. 3-State Theme Toggle (Light / Dark / System)
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var iconDark = document.getElementById('icon-theme-dark');
+      var iconLight = document.getElementById('icon-theme-light');
+      var iconSystem = document.getElementById('icon-theme-system');
+      var themeOrder = ['dark', 'light', 'system'];
+      var currentTheme = 'dark';
+
+      try {
+        var saved = localStorage.getItem('pls-theme');
+        if (saved && themeOrder.indexOf(saved) !== -1) {
+          currentTheme = saved;
+        }
+      } catch (e) {}
+
+      function applyTheme(mode) {
+        var useDark = mode === 'dark';
+        if (mode === 'system') {
+          useDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        if (useDark) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+        iconDark.hidden = mode !== 'dark';
+        iconLight.hidden = mode !== 'light';
+        iconSystem.hidden = mode !== 'system';
+        themeBtn.setAttribute('aria-label', 'Theme: ' + mode + ' (click to switch)');
+      }
+
+      applyTheme(currentTheme);
+
+      themeBtn.addEventListener('click', function () {
+        var nextIdx = (themeOrder.indexOf(currentTheme) + 1) % themeOrder.length;
+        currentTheme = themeOrder[nextIdx];
+        try { localStorage.setItem('pls-theme', currentTheme); } catch (e) {}
+        applyTheme(currentTheme);
+      });
+
+      // 2. Mobile Drawer Toggle
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+      mobileBtn.addEventListener('click', function () {
+        var isHidden = mobileDrawer.hidden;
+        mobileDrawer.hidden = !isHidden;
+        mobileBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      for (var i = 0; i < mobileLinks.length; i++) {
+        mobileLinks[i].addEventListener('click', function () {
+          mobileDrawer.hidden = true;
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // 3. Scroll Reveal Observer
+      var reveals = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        for (var r = 0; r < reveals.length; r++) {
+          observer.observe(reveals[r]);
+        }
+      } else {
+        for (var r2 = 0; r2 < reveals.length; r2++) {
+          reveals[r2].classList.add('is-visible');
+        }
+      }
+
+      // 4. Interactive Toolchain Filter Grid
+      var tools = [
+        { name: 'QuickBooks Online', category: 'Accounting & Finance', role: 'Full-cycle bookkeeping, bank feeds, catch-up cleanup, and reconciliations.' },
+        { name: 'Xero', category: 'Accounting & Finance', role: 'Multi-currency ledger management, invoicing, and clean financial reporting.' },
+        { name: 'Excel / Google Sheets', category: 'Accounting & Finance', role: 'Custom cash-flow trackers, margin models, and reconciliation workbooks.' },
+        { name: 'Google Workspace', category: 'Executive Admin & Docs', role: 'Executive inbox triage, calendar coordination, and structured Drive filing.' },
+        { name: 'Notion', category: 'Executive Admin & Docs', role: 'Standard operating procedures, meeting briefs, and back-office knowledge bases.' },
+        { name: 'Asana / Trello', category: 'Executive Admin & Docs', role: 'Daily task tracking, recurring close checklists, and team accountability.' },
+        { name: 'Shopify / Seller Central', category: 'E-Commerce & Ops', role: 'Multi-channel payout reconciliation, fee tracking, and order operations.' },
+        { name: 'Jobber / Field Ops', category: 'E-Commerce & Ops', role: 'Job costing, field receipt capture, and crew scheduling administration.' }
+      ];
+
+      var toolchainGrid = document.getElementById('toolchain-grid');
+      var toolchainTabs = document.querySelectorAll('.toolchain-tab');
+
+      function renderTools(filter) {
+        var filtered = filter === 'All' ? tools : tools.filter(function (t) { return t.category === filter; });
+        toolchainGrid.innerHTML = '';
+        filtered.forEach(function (tool) {
+          var card = document.createElement('article');
+          card.className = 'bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-outline dark:hover:border-dark-outline';
+          card.innerHTML =
+            '<span class="font-label text-label-sm text-light-primary dark:text-dark-primary">' + tool.category + '</span>' +
+            '<h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">' + tool.name + '</h3>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + tool.role + '</p>';
+          toolchainGrid.appendChild(card);
+        });
+      }
+
+      renderTools('All');
+
+      for (var t = 0; t < toolchainTabs.length; t++) {
+        toolchainTabs[t].addEventListener('click', function () {
+          var chosen = this.getAttribute('data-filter');
+          for (var j = 0; j < toolchainTabs.length; j++) {
+            var active = toolchainTabs[j].getAttribute('data-filter') === chosen;
+            toolchainTabs[j].setAttribute('aria-selected', String(active));
+            if (active) {
+              toolchainTabs[j].className = 'toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change';
+            } else {
+              toolchainTabs[j].className = 'toolchain-tab min-h-[44px] px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-outline dark:hover:border-dark-outline';
+            }
+          }
+          renderTools(chosen);
+        });
+      }
+
+      // 5. Interactive 3-Step Client-Fit Quiz
+      var quizSteps = [
+        {
+          question: 'Which best describes your business?',
+          options: [
+            { title: 'Startup / Small Business', desc: 'Building clean financial systems and dependable daily operations.', weight: 'combined' },
+            { title: 'Family-Owned / Landscaping', desc: 'Managing field receipts, crew schedules, and seasonal cash flow.', weight: 'bookkeeping' },
+            { title: 'Online Seller / E-Commerce', desc: 'Balancing multi-channel payouts, inventory margins, and vendor admin.', weight: 'reporting' }
+          ]
+        },
+        {
+          question: 'What is your biggest bottleneck right now?',
+          options: [
+            { title: 'Overdue Books & Mismatched Statements', desc: 'Uncategorized expenses, missing receipts, or un-reconciled accounts.', weight: 'bookkeeping' },
+            { title: 'Confusing Numbers & Lack of Reports', desc: 'Unclear cash flow, margins, or readiness for growth decisions.', weight: 'reporting' },
+            { title: 'Overwhelming Inbox, Scheduling & Daily Admin', desc: 'Routine back-office tasks pulling you away from clients.', weight: 'va' }
+          ]
+        },
+        {
+          question: 'What is your immediate priority?',
+          options: [
+            { title: 'One-Time Cleanup & Organization', desc: 'Get caught up and establish a clean, audit-ready baseline.', weight: 'bookkeeping' },
+            { title: 'Ongoing Monthly Bookkeeping & Reporting', desc: 'Consistent monthly closes with executive-ready summaries.', weight: 'reporting' },
+            { title: 'Combined Financial + Executive VA Support', desc: 'One trusted partner handling both numbers and daily operations.', weight: 'combined' }
+          ]
+        }
+      ];
+
+      var recommendations = {
+        bookkeeping: {
+          title: 'Bookkeeping & Accounting Cleanup',
+          summary: 'Start with a judgment-free Catch-Up & Reconciliation Diagnostic to clear overdue backlogs, organize your accounts, and secure accurate records.',
+          subject: 'Discovery Call: Bookkeeping & Catch-Up Cleanup'
+        },
+        reporting: {
+          title: 'Bookkeeping + Executive Financial Reporting',
+          summary: 'Pair clean monthly reconciliations with clear, executive-ready financial reports so you can spot cash-flow opportunities and make confident growth decisions.',
+          subject: 'Discovery Call: Financial Reporting & Monthly Close'
+        },
+        va: {
+          title: 'Administrative & Executive Virtual Assistance',
+          summary: 'Reclaim hours of daily overwhelm with dedicated inbox and calendar management, vendor documentation, and calm back-office coordination.',
+          subject: 'Discovery Call: Executive Virtual Assistance'
+        },
+        combined: {
+          title: 'Full Executive Stewardship (Financial + VA)',
+          summary: 'Our signature integrated partnership—combining accurate bookkeeping and monthly financial reporting with proactive executive virtual assistance.',
+          subject: 'Discovery Call: Combined Financial & Executive VA Support'
+        }
+      };
+
+      var quizIndex = 0;
+      var quizAnswers = [];
+      var stepLabel = document.getElementById('quiz-step-label');
+      var progressBar = document.getElementById('quiz-progress-bar');
+      var stepContainer = document.getElementById('quiz-step-container');
+      var resultContainer = document.getElementById('quiz-result-container');
+
+      function renderQuizStep() {
+        resultContainer.hidden = true;
+        stepContainer.hidden = false;
+        var current = quizSteps[quizIndex];
+        stepLabel.textContent = 'Step ' + (quizIndex + 1) + ' of ' + quizSteps.length;
+        progressBar.style.width = (((quizIndex + 1) / quizSteps.length) * 100) + '%';
+
+        var html = '<h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">' + current.question + '</h3>' +
+                   '<div class="grid grid-cols-1 gap-gutter-sm">';
+        current.options.forEach(function (opt, idx) {
+          html += '<button type="button" data-weight="' + opt.weight + '" class="quiz-option-btn text-left rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg hover:border-light-outline dark:hover:border-dark-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold">' +
+                  '<div class="font-body font-semibold text-title-md text-light-on-surface dark:text-dark-on-surface">' + opt.title + '</div>' +
+                  '<div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">' + opt.desc + '</div>' +
+                  '</button>';
+        });
+        html += '</div>';
+        stepContainer.innerHTML = html;
+
+        var optBtns = stepContainer.querySelectorAll('.quiz-option-btn');
+        for (var k = 0; k < optBtns.length; k++) {
+          optBtns[k].addEventListener('click', function () {
+            quizAnswers.push(this.getAttribute('data-weight'));
+            if (quizIndex < quizSteps.length - 1) {
+              quizIndex++;
+              renderQuizStep();
+            } else {
+              renderQuizResult();
+            }
+          });
+        }
+      }
+
+      function renderQuizResult() {
+        stepContainer.hidden = true;
+        resultContainer.hidden = false;
+        stepLabel.textContent = 'Recommendation Ready';
+        progressBar.style.width = '100%';
+
+        var counts = {};
+        quizAnswers.forEach(function (w) { counts[w] = (counts[w] || 0) + 1; });
+        var bestKey = 'combined';
+        var maxCount = 0;
+        Object.keys(counts).forEach(function (k) {
+          if (counts[k] > maxCount) {
+            maxCount = counts[k];
+            bestKey = k;
+          }
+        });
+        var rec = recommendations[bestKey];
+
+        resultContainer.innerHTML =
+          '<div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">' +
+          '  <span class="font-label text-label-sm uppercase tracking-widest text-light-primary dark:text-dark-primary">Recommended Pillar</span>' +
+          '  <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">' + rec.title + '</h3>' +
+          '  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + rec.summary + '</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-gutter-md">' +
+          '  <button id="discuss-rec-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Discuss This Recommendation</button>' +
+          '  <button id="retake-quiz-btn" type="button" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-primary font-label text-label-lg">Retake Quiz</button>' +
+          '</div>';
+
+        document.getElementById('retake-quiz-btn').addEventListener('click', function () {
+          quizIndex = 0;
+          quizAnswers = [];
+          renderQuizStep();
+        });
+
+        document.getElementById('discuss-rec-btn').addEventListener('click', function () {
+          var subjectInput = document.getElementById('contact-subject');
+          subjectInput.value = rec.subject;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      renderQuizStep();
+
+      // 6. Copy-to-Clipboard Toast & Demo Contact Form
+      var copyToast = document.getElementById('copy-toast');
+      var copyButtons = document.querySelectorAll('.copy-btn');
+      var toastTimer;
+
+      for (var c = 0; c < copyButtons.length; c++) {
+        copyButtons[c].addEventListener('click', function () {
+          var val = this.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(function () {});
+          }
+          copyToast.textContent = 'Copied: ' + val;
+          copyToast.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { copyToast.hidden = true; }, 2400);
+        });
+      }
+
+      var contactForm = document.getElementById('contact-form');
+      var contactConfirmation = document.getElementById('contact-confirmation');
+      var contactError = document.getElementById('contact-error');
+      var confirmationSummary = document.getElementById('confirmation-summary');
+      var resetContactBtn = document.getElementById('reset-contact-btn');
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('contact-name').value.trim();
+        var niche = document.getElementById('contact-niche').value;
+        var subject = document.getElementById('contact-subject').value.trim();
+        var message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !subject || !message) {
+          contactError.hidden = false;
+          return;
+        }
+        contactError.hidden = true;
+        confirmationSummary.textContent = name + ' (' + niche + ') — ' + subject;
+        contactForm.hidden = true;
+        contactConfirmation.hidden = false;
+      });
+
+      resetContactBtn.addEventListener('click', function () {
+        contactForm.reset();
+        contactConfirmation.hidden = true;
+        contactForm.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

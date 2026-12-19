@@ -98,32 +98,34 @@ globalThis.tailwind.config = {
   },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-    <style>
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .delay-100 { transition-delay: 100ms; }
-    .delay-200 { transition-delay: 200ms; }
-    .delay-300 { transition-delay: 300ms; }
-    .hover-lift {
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .hover-lift:hover {
-      transform: translateY(-4px);
-      border-color: #D4AF7A;
-      box-shadow: 0 12px 24px -8px rgba(28, 25, 23, 0.25);
-    }
-  </style>
+<style>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: opacity, transform;
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .delay-100 { transition-delay: 100ms !important; }
+  .delay-200 { transition-delay: 200ms !important; }
+  .delay-300 { transition-delay: 300ms !important; }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px) !important;
+    border-color: #D4AF7A !important;
+    box-shadow: 0 14px 28px -8px rgba(28, 25, 23, 0.28) !important;
+  }
+</style>
 </head>
 <body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-champagne-gold selection:text-espresso-charcoal" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -946,38 +948,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     })();
   <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // 1. Automatically apply calm scroll-reveal to main sections and headings
-    const revealTargets = document.querySelectorAll("section, header > div, footer > div");
-    revealTargets.forEach((el) => {
-      el.classList.add("reveal-on-scroll");
-    });
+  (function initMotion() {
+    function setup() {
+      // Target headings, paragraphs, cards, and interactive buttons across your layout
+      const elements = document.querySelectorAll(
+        "h1, h2, h3, main p, main img, [class*='grid'] > div, [class*='rounded'], a[href], button"
+      );
 
-    // 2. Automatically apply subtle hover-lift and staggered reveal to cards & primary buttons
-    const interactiveCards = document.querySelectorAll("section .grid > div, section a[href], section button");
-    interactiveCards.forEach((el, index) => {
-      el.classList.add("reveal-on-scroll", "hover-lift");
-      // Stagger side-by-side items gently (0ms, 100ms, 200ms)
-      const delay = (index % 3) * 100;
-      if (delay > 0) {
-        el.classList.add(`delay-${delay}`);
-      }
-    });
+      elements.forEach((el, index) => {
+        // Skip header/nav items so top navigation stays steady
+        if (el.closest("header") || el.closest("nav") || el.offsetHeight === 0) return;
 
-    // 3. Trigger animations smoothly as you scroll down
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
+        el.classList.add("reveal-on-scroll");
+
+        // Add Champagne Gold hover lift to cards and buttons
+        if (
+          el.matches("a[href], button") ||
+          el.className.includes("border") ||
+          el.parentElement?.className.includes("grid")
+        ) {
+          el.classList.add("hover-lift");
+          const delay = (index % 3) * 100;
+          if (delay > 0) el.classList.add(`delay-${delay}`);
         }
       });
-    }, { rootMargin: "0px 0px -50px 0px", threshold: 0.1 });
 
-    document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
-  });
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -30px 0px", threshold: 0.05 }
+      );
+
+      document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setup);
+    } else {
+      setup();
+    }
+  })();
 </script>
-
 
 
 </body></html>
